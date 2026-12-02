@@ -1,5 +1,7 @@
 # scratch-lego-bluetooth-extensions
 
+[Impressum](https://crispstrobe.github.io/impressum.html)
+
 Xcratch-style `.mjs` extensions for LEGO Bluetooth devices, plus a few
 non-LEGO utility extensions. Builds on
 [bricklife/scratch-lego-bluetooth-extensions](https://github.com/bricklife/scratch-lego-bluetooth-extensions)
