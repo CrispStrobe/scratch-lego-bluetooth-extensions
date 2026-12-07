@@ -510,7 +510,7 @@ class Hub {
 
         const portId = this._devices.findIndex(device => device && device.ioType == IOType.RGB_LIGHT);
         if (portId != -1) {
-            this.sendMessage(MessageType.PORT_INPUT_FORMAT_SETUP, [portId, 0x00], false);
+            this.sendMessage(MessageType.PORT_INPUT_FORMAT_SETUP, [portId, 0x00, 1, 0, 0, 0, 0], false); // colour-index mode (0), no notifications
             return this.sendOutputCommand(portId, 0x51, [0x00, color]);
         } else {
             return Promise.resolve();
@@ -520,7 +520,7 @@ class Hub {
     setLEDColorRGB(red, green, blue) {
         const portId = this._devices.findIndex(device => device && device.ioType == IOType.RGB_LIGHT);
         if (portId != -1) {
-            this.sendMessage(MessageType.PORT_INPUT_FORMAT_SETUP, [portId, 0x01], false);
+            this.sendMessage(MessageType.PORT_INPUT_FORMAT_SETUP, [portId, 0x01, 1, 0, 0, 0, 0], false); // RGB mode (1), no notifications
             return this.sendOutputCommand(portId, 0x51, [0x01, MathUtil.clamp(red, 0, 255), MathUtil.clamp(green, 0, 255), MathUtil.clamp(blue, 0, 255)]);
         } else {
             return Promise.resolve();
